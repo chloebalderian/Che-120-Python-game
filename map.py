@@ -1,5 +1,5 @@
-
 import pygame
+import os
 # settings 
 TILE = 64 
 COLS = 16
@@ -84,22 +84,18 @@ def draw_map(screen):
         screen.blit(IMAGES[name], (deco_col * TILE, deco_row * TILE)) #draws the image on the screen at the position (col * TILE, row * TILE)    
 
 
-pygame.init()
-screen = pygame.display.set_mode((TILE * COLS, TILE * ROWS)) #our base - creates the window that our game will be displayed in
-clock = pygame.time.Clock() #this helps us manage how fast the screen updates - keeps the game at a steady speed
-
-tree_image = pygame.image.load("pine_tree.png").convert_alpha() #loads the tree image and converts it to a format that Pygame can use
+tree_image = pygame.image.load(os.path.join("assets", "map", "pine_tree.png")).convert_alpha() #loads the tree image and converts it to a format that Pygame can use
 tree_image = pygame.transform.scale(tree_image, (80, 80)) #scales the tree image 
-pond_image = pygame.image.load("pond.png").convert_alpha() #loads the pond image and converts it to a format that Pygame can use
-rch_image = pygame.image.load("RCH.png").convert_alpha() #loads the image and converts it to a format that Pygame can use
+pond_image = pygame.image.load(os.path.join("assets", "map", "pond.png")).convert_alpha() #loads the pond image and converts it to a format that Pygame can use
+rch_image = pygame.image.load(os.path.join("assets", "map", "RCH.png")).convert_alpha() #loads the image and converts it to a format that Pygame can use
 rch_image = pygame.transform.scale(rch_image, (96, 96))
-slc_image = pygame.image.load("SLC.png").convert_alpha() #loads the image and converts it to a format that Pygame can use
+slc_image = pygame.image.load(os.path.join("assets", "map", "SLC.png")).convert_alpha() #loads the image and converts it to a format that Pygame can use
 slc_image = pygame.transform.scale(slc_image, (86, 86)) 
-dp_image = pygame.image.load("DP.png").convert_alpha() #loads the image and converts it to a format that Pygame can use
+dp_image = pygame.image.load(os.path.join("assets", "map", "DP.png")).convert_alpha() #loads the image and converts it to a format that Pygame can use
 dp_image = pygame.transform.scale(dp_image, (96, 96))
-dc_image = pygame.image.load("DC.png").convert_alpha() #loads the image and converts it to a format that Pygame can use
+dc_image = pygame.image.load(os.path.join("assets", "map", "DC.png")).convert_alpha() #loads the image and converts it to a format that Pygame can use
 dc_image = pygame.transform.scale(dc_image, (100, 100))
-piano_image = pygame.image.load("piano.png").convert_alpha() #loads the image and converts it to a format that Pygame can use
+piano_image = pygame.image.load(os.path.join("assets", "map", "piano.png")).convert_alpha() #loads the image and converts it to a format that Pygame can use
 piano_image = pygame.transform.scale(piano_image, (60, 60))
 
 IMAGES = {"tree": tree_image, 
@@ -110,24 +106,3 @@ IMAGES = {"tree": tree_image,
           "dc": dc_image,
           "piano": piano_image
           } #dictionary - key is the name of the image and value is the image itself
-
-running = True 
-while running: #running is a switch for the game - the while loop keeps repeating everything indented under it for as long as running == True
-    for event in pygame.event.get(): # Pygame adds it to a list of events gives us that list 
-        if event.type == pygame.QUIT: # and the for loop looks at each event one at a time
-            running = False #if the event is QUIT - X button - it flips running to flase and the while loop stops
-
-    draw_map(screen)
-    pygame.display.flip()
-    clock.tick(60) # limits the frame rate to 60 FPS - wihtout this the computer would run the loop as fast as it can and waste power
-
-
-
-
-pygame.quit()
-
-
-
-
-
-
