@@ -39,10 +39,10 @@ outro_texts = [ #success message
 
 
 #display the corresponding message if student wins or loses the game 
-def display_outro_text(index):
+def display_outro_text(screen, index):
     '''
     (index) -> None 
-    Given the index, 0 for success and 1 for failure, display the success or failure message 
+    Given the index, True for success and False for failure, display the success or failure message 
 
     >>>display_outro_text(0)
     Displays the success message of outro_texts on the screen, 
@@ -57,7 +57,7 @@ def display_outro_text(index):
     screen.fill(LILAC)
 
     #check for success
-    if index == 0:
+    if index == True:
         #render and centre the title of the page (which has index of 0 in success sub-list)
         outro_title = title_font.render(outro_texts[0][0], True, PURPLE)  #the title is purple and has the title font
         outro_title_position = outro_title.get_rect(center = (screen_width //2, 100)) #position the title at the centre of the screen, 100 pixels below the top 
@@ -108,46 +108,3 @@ def display_outro_text(index):
                             
             #update value of starting_y so each new line of text appears 30 pixels below the previous one 
             starting_y += line_spacing
-
-
-
-#game loop - keep the window open until the user closes it 
-
-#the game will end by printing the outro message
-#this part of the program will run when the game state is set to outro 
-
-game_state = "outro" 
-success = False   #VALUE OF THIS VARIABLE HERE WILL HAVE TO DEPEND ON THE ACTUAL GAME  
-
-
-run = True
-
-while run:
-
-    clock.tick(FPS) #set to 60 frames per sec by calling the FPS variable 
-
-    #event handler - check for events that exit the game 
-    for event in pygame.event.get():
-
-        #quit program if user clicks the x button and closes the game window
-        if event.type == pygame.QUIT:
-
-            #exit the while loop & end the program by changing run to False 
-            run = False
-
-        #if the game is in the outro state, show the correct succes or fail message 
-        if game_state == "outro":
-
-            #check if the user won the game & output success message
-            if success: 
-                display_outro_text(0)
-
-            #user did not win, so output the failure message 
-            else:
-                display_outro_text(1)
-
-    #show the updated screen with what has been drawn!
-    pygame.display.flip()
-
-#close pygame when user exits the game window by pressing the X         
-pygame.quit()
