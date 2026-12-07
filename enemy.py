@@ -12,8 +12,8 @@ enemy_w_walking = [
 ]
 
 enemy_m_walking = [
-    pygame.image.load(os.path.join(ENEMY_PATH, "enemy_m_w_walking_0.png")).convert_alpha(),
-    pygame.image.load(os.path.join(ENEMY_PATH, "enemy_m_w_walking_1.png")).convert_alpha()
+    pygame.image.load(os.path.join(ENEMY_PATH, "enemy_m_walking_0.png")).convert_alpha(),
+    pygame.image.load(os.path.join(ENEMY_PATH, "enemy_m_walking_1.png")).convert_alpha()
 ]
 
 # I'm not sure whether we learnt this in class or not, but this draws on my own knowledge of
@@ -23,8 +23,8 @@ class Enemy:
 
     def __init__(self, waypoints):
         # Enemy appearance and position
-        self.width = 50
-        self.height = 50
+        self.width = 100
+        self.height = 100
 
         # Waypoints from map.py
         self.waypoints = waypoints
@@ -52,6 +52,7 @@ class Enemy:
         self.frame_index = 0
         self.animation_timer = 0
         self.animation_speed = 0.2
+        self.facing_left = False
 
     def update(self, dt):
 
@@ -105,6 +106,11 @@ class Enemy:
         # Update collision rectangle
         self.rect.topleft = (round(self.x), round(self.y))
 
+        if dx < 0:
+            self.facing_left = True
+        elif dx > 0:
+            self.facing_left = False
+
     def take_damage(self, damage):
 
         if not self.alive:
@@ -130,21 +136,26 @@ class Enemy:
             (self.width, self.height)
         )
 
+        if self.facing_left:
+            image = pygame.transform.flip(image, True, False)
+
         screen.blit(image, self.rect)
 
         # Draw health bar
-        bar_width = self.width
+        offset_right = 10
+        offset_left = 30
+        bar_width = self.width-offset_left
         bar_height = 6
 
         health_percentage = self.health / self.max_health
 
         pygame.draw.rect(
             screen, (100, 0, 0),
-            (self.x, self.y - 10, bar_width, bar_height)
+            (self.x + offset_right, self.y - 10, bar_width, bar_height)
         )
 
         pygame.draw.rect(
             screen, (0, 200, 0),
-            (self.x, self.y - 10,
+            (self.x + offset_right, self.y - 10,
              bar_width * health_percentage, bar_height)
         )

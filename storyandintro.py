@@ -24,7 +24,7 @@ intro_texts = [
                 #second page of intro text - the goal 
                ["Your Goal", 
                 "In this game, you will be playing as the geese.", 
-                "", "If more than ___ students make it to class, their lecture will be run.",
+                "", "If any students make it to class, their lecture will be run.",
                "The geese must prevent enough students from attending class at RCH,", 
                "so their lecture is cancelled.", 
                "Without attending class, they will all fail and the University will close,", 
