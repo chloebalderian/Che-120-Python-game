@@ -1,7 +1,20 @@
-
 import pygame
-import math
+import os
+import random
 
+# Load enemy images from the respective folder.
+# Variable here to update once if file path ever changes instead of needing to update each path individually
+ENEMY_PATH = os.path.join("assets", "enemy")
+
+enemy_w_walking = [
+    pygame.image.load(os.path.join(ENEMY_PATH, "enemy_w_walking_0.png")).convert_alpha(),
+    pygame.image.load(os.path.join(ENEMY_PATH, "enemy_w_walking_1.png")).convert_alpha()
+]
+
+enemy_m_walking = [
+    pygame.image.load(os.path.join(ENEMY_PATH, "enemy_m_w_walking_0.png")).convert_alpha(),
+    pygame.image.load(os.path.join(ENEMY_PATH, "enemy_m_w_walking_1.png")).convert_alpha()
+]
 
 # I'm not sure whether we learnt this in class or not, but this draws on my own knowledge of
 # Game development and OOB programming. Classes provide a blueprint for the enemy that main
@@ -30,22 +43,28 @@ class Enemy:
         self.alive = True
         self.reached_end = False
 
-        # Enemy appearance
-        self.colour = (180, 40, 40)
+        self.rect = pygame.Rect(self.x, self.y, self.width, self.height)
 
-        self.rect = pygame.Rect(
-            self.x,
-            self.y,
-            self.width,
-            self.height
-        )
+        # Randomly choose male or female enemy sprites
+        self.images = random.choice([enemy_w_walking, enemy_m_walking])
+
+        # Animation variables for walkign animation
+        self.frame_index = 0
+        self.animation_timer = 0
+        self.animation_speed = 0.2
 
     def update(self, dt):
 
         if not self.alive or self.reached_end:
             return
 
-        # Check whether there are more waypoints
+        # Update walking animation
+        self.animation_timer += dt
+
+        if self.animation_timer >= self.animation_speed:
+            self.frame_index = (self.frame_index + 1) % len(self.images)
+            self.animation_timer = 0
+
         if self.waypoint_index >= len(self.waypoints):
             self.reached_end = True
             self.alive = False
@@ -61,7 +80,7 @@ class Enemy:
         dx = target_x - center_x
         dy = target_y - center_y
 
-        distance = math.sqrt(dx ** 2 + dy ** 2)
+        distance = (dx ** 2 + dy ** 2) ** (1/2)
 
         # Move towards the waypoint
         movement = self.speed * dt
@@ -105,11 +124,13 @@ class Enemy:
         # Draw enemy
         self.rect.topleft = (round(self.x), round(self.y))
 
-        pygame.draw.rect(
-            screen,
-            self.colour,
-            self.rect
+        # Draw current walking animation frame
+        image = pygame.transform.scale(
+            self.images[self.frame_index],
+            (self.width, self.height)
         )
+
+        screen.blit(image, self.rect)
 
         # Draw health bar
         bar_width = self.width
@@ -118,18 +139,12 @@ class Enemy:
         health_percentage = self.health / self.max_health
 
         pygame.draw.rect(
-            screen,
-            (100, 0, 0),
+            screen, (100, 0, 0),
             (self.x, self.y - 10, bar_width, bar_height)
         )
 
         pygame.draw.rect(
-            screen,
-            (0, 200, 0),
-            (
-                self.x,
-                self.y - 10,
-                bar_width * health_percentage,
-                bar_height
-            )
+            screen, (0, 200, 0),
+            (self.x, self.y - 10,
+             bar_width * health_percentage, bar_height)
         )
