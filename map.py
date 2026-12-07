@@ -69,7 +69,7 @@ for corner in corners:
     waypoints.append(grid_to_pixel(col, row)) #adds the pixel position of the center of the tile at (col, row) to the waypoints list
 
 #decorations: (name of image, deco_col, deco_row) 
-decorations = [("slc", 0.5, 0.5),("tree", 3, 0.5), ("tree", 5, 0.25),("piano", 3, 4), ("tree", 11, 0.5),("tree", 14.5, 2),("tree", 14.5, 5.5), ("dc", 13.5, 0.25), ("dp", 0.25, 5.5), ("pond", 0.5, 10.5),("tree", 1.5, 10.5),("tree", 0.5, 8.5),("tree", 11, 10.5),("tree", 12, 10.25), ("rch", 14, 10)] 
+decorations = [("slc", 3, 0.5),("tree", 5.5, 0.5), ("tree", 7.5, 0.25),("piano", 3, 4), ("tree", 11, 0.5),("tree", 14.5, 2),("tree", 14.5, 5.5), ("dc", 13.5, 0.25), ("dp", 0.25, 5.5), ("pond", 0.5, 10.5),("tree", 1.5, 10.5),("tree", 0.5, 8.5),("tree", 11, 10.5),("tree", 12, 10.25), ("rch", 14, 10)] 
 
 def draw_map(screen): 
      '''
